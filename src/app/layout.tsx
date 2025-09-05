@@ -10,10 +10,14 @@ const fontBody = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://frameshot.app"),
   title: "Frame Shot - AI-Powered Image Gallery",
   description: "An intelligent image gallery with AI-powered tagging. Find inspiration, organize your photos, and explore a world of visuals.",
   keywords: ["image gallery", "ai tagging", "photo organizer", "photography", "creative portfolio", "visual inspiration"],
   authors: [{ name: "Frame Shot Team" }],
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
