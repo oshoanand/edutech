@@ -29,16 +29,16 @@ const AppHeader: FC<AppHeaderProps> = ({ filter, setFilter }) => {
   return (
     <header className="sticky top-0 z-10 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
-        <div className="mr-4 hidden md:flex">
+        <div className="mr-4 flex">
           <Link href="/" className="flex items-center gap-2">
             <Camera className="h-7 w-7 text-primary" />
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground hidden md:block">
               Frame Shot
             </h1>
           </Link>
         </div>
 
-        <div className="flex w-full items-center justify-between">
+        <div className="flex w-full items-center justify-end gap-4">
           <nav className="hidden items-center gap-4 md:flex">
             {navLinks.map((link) => (
               <Link
@@ -51,6 +51,16 @@ const AppHeader: FC<AppHeaderProps> = ({ filter, setFilter }) => {
             ))}
           </nav>
 
+          <div className="relative w-full max-w-xs">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Filter by tag or author..."
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+              className="pl-9"
+            />
+          </div>
+
           <div className="flex md:hidden">
             <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
               <SheetTrigger asChild>
@@ -61,17 +71,18 @@ const AppHeader: FC<AppHeaderProps> = ({ filter, setFilter }) => {
               </SheetTrigger>
               <SheetContent side="left">
                 <SheetHeader>
-                  <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+                  <SheetTitle>
+                    <Link
+                      href="/"
+                      className="flex items-center gap-2 text-lg font-semibold"
+                      onClick={handleLinkClick}
+                    >
+                      <Camera className="h-7 w-7 text-primary" />
+                      <span>Frame Shot</span>
+                    </Link>
+                  </SheetTitle>
                 </SheetHeader>
-                <nav className="grid gap-6 text-lg font-medium">
-                  <Link
-                    href="/"
-                    className="flex items-center gap-2 text-lg font-semibold"
-                    onClick={handleLinkClick}
-                  >
-                    <Camera className="h-7 w-7 text-primary" />
-                    <span className="sr-only">Frame Shot</span>
-                  </Link>
+                <nav className="grid gap-6 text-lg font-medium mt-6">
                   {navLinks.map((link) => (
                     <Link
                       key={link.href}
@@ -85,18 +96,6 @@ const AppHeader: FC<AppHeaderProps> = ({ filter, setFilter }) => {
                 </nav>
               </SheetContent>
             </Sheet>
-          </div>
-          
-          <div className="flex items-center justify-end flex-1">
-            <div className="relative w-full max-w-xs">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder="Filter by tag or author..."
-                value={filter}
-                onChange={(e) => setFilter(e.target.value)}
-                className="pl-9"
-              />
-            </div>
           </div>
         </div>
       </div>
