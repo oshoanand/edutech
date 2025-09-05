@@ -4,6 +4,7 @@ import type { FC } from "react";
 import { useState, useEffect, useMemo } from "react";
 import type { PicsumImage } from "@/types";
 import AppHeader from "@/components/app-header";
+import HeroSection from "@/components/hero-section";
 import ImageGrid from "@/components/image-grid";
 import ImageDetailModal from "@/components/image-detail-modal";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -67,6 +68,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background">
       <AppHeader filter={filter} setFilter={setFilter} />
+      <HeroSection />
       <main className="p-4 sm:p-6 lg:p-8">
         {isLoading ? (
           <GridSkeleton />
