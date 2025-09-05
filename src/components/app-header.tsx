@@ -32,12 +32,12 @@ const AppHeader = () => {
         </div>
 
         <div className="flex w-full items-center justify-end gap-4">
-          <nav className="hidden items-center gap-4 md:flex">
+          <nav className="hidden items-center gap-6 md:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground link-underline"
               >
                 {link.label}
               </Link>
@@ -70,7 +70,7 @@ const AppHeader = () => {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="text-muted-foreground hover:text-foreground"
+                      className="text-muted-foreground hover:text-foreground link-underline"
                       onClick={handleLinkClick}
                     >
                       {link.label}
