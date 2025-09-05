@@ -47,8 +47,8 @@ const AppHeader = () => {
           <div className="flex md:hidden">
             <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="hover:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 border-0">
-                  <Menu className="h-6 w-6" />
+                <Button variant="ghost" size="icon" className="group hover:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 border-0">
+                  <Menu className="h-6 w-6 transition-all duration-200 ease-in-out group-hover:scale-110 group-hover:text-black" />
                   <span className="sr-only">Toggle navigation menu</span>
                 </Button>
               </SheetTrigger>
