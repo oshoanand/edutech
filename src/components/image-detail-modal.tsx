@@ -46,6 +46,7 @@ const ImageDetailModal: FC<ImageDetailModalProps> = ({
       const newTags = await generateTags(dataUri);
       onUpdateTags(image.id, newTags);
       toast({
+        variant: "success",
         title: "Success!",
         description: "AI-powered tags have been generated.",
       });

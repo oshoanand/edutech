@@ -82,6 +82,7 @@ export default function SubscriptionModal({
     setTimeout(() => {
       setIsLoading(false);
       toast({
+        variant: "success",
         title: "Success!",
         description: "You've subscribed for updates.",
       });
