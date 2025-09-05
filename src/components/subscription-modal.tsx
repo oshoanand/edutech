@@ -108,12 +108,12 @@ export default function SubscriptionModal({
               control={form.control}
               name="fullName"
               render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Full Name</FormLabel>
-                  <FormControl>
+                <FormItem className="grid grid-cols-4 items-center gap-4">
+                  <FormLabel className="text-right">Full Name</FormLabel>
+                  <FormControl className="col-span-3">
                     <Input placeholder="John Doe" {...field} />
                   </FormControl>
-                  <FormMessage />
+                  <FormMessage className="col-span-4" />
                 </FormItem>
               )}
             />
@@ -121,31 +121,30 @@ export default function SubscriptionModal({
               control={form.control}
               name="email"
               render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email</FormLabel>
-                  <FormControl>
+                <FormItem className="grid grid-cols-4 items-center gap-4">
+                  <FormLabel className="text-right">Email</FormLabel>
+                  <FormControl className="col-span-3">
                     <Input
                       type="email"
                       placeholder="you@example.com"
                       {...field}
                     />
                   </FormControl>
-                  <FormMessage />
+                  <FormMessage className="col-span-4" />
                 </FormItem>
               )}
             />
-            <div className="grid grid-cols-2 gap-4">
-              <FormField
+            <FormField
                 control={form.control}
                 name="gender"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Gender</FormLabel>
+                  <FormItem className="grid grid-cols-4 items-center gap-4">
+                    <FormLabel className="text-right">Gender</FormLabel>
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}
                     >
-                      <FormControl>
+                      <FormControl className="col-span-3">
                         <SelectTrigger>
                           <SelectValue placeholder="Select gender" />
                         </SelectTrigger>
@@ -156,7 +155,7 @@ export default function SubscriptionModal({
                         <SelectItem value="other">Other</SelectItem>
                       </SelectContent>
                     </Select>
-                    <FormMessage />
+                    <FormMessage className="col-span-4" />
                   </FormItem>
                 )}
               />
@@ -164,13 +163,13 @@ export default function SubscriptionModal({
                 control={form.control}
                 name="education"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Education</FormLabel>
+                  <FormItem className="grid grid-cols-4 items-center gap-4">
+                    <FormLabel className="text-right">Education</FormLabel>
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}
                     >
-                      <FormControl>
+                      <FormControl className="col-span-3">
                         <SelectTrigger>
                           <SelectValue placeholder="Select education" />
                         </SelectTrigger>
@@ -182,18 +181,17 @@ export default function SubscriptionModal({
                         <SelectItem value="phd">PhD</SelectItem>
                       </SelectContent>
                     </Select>
-                    <FormMessage />
+                    <FormMessage className="col-span-4" />
                   </FormItem>
                 )}
               />
-            </div>
             <FormField
               control={form.control}
               name="mobile"
               render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Mobile Number</FormLabel>
-                  <FormControl>
+                <FormItem className="grid grid-cols-4 items-center gap-4">
+                  <FormLabel className="text-right">Mobile Number</FormLabel>
+                  <FormControl className="col-span-3">
                     <Input 
                       placeholder="+91" 
                       {...field}
@@ -210,7 +208,7 @@ export default function SubscriptionModal({
                       }}
                     />
                   </FormControl>
-                  <FormMessage />
+                  <FormMessage className="col-span-4" />
                 </FormItem>
               )}
             />
@@ -218,16 +216,16 @@ export default function SubscriptionModal({
               control={form.control}
               name="message"
               render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Message</FormLabel>
-                  <FormControl>
+                <FormItem className="grid grid-cols-4 items-center gap-4">
+                  <FormLabel className="text-right">Message</FormLabel>
+                  <FormControl className="col-span-3">
                     <Textarea
                       placeholder="Write your message here..."
                       className="resize-none"
                       {...field}
                     />
                   </FormControl>
-                  <FormMessage />
+                  <FormMessage className="col-span-4" />
                 </FormItem>
               )}
             />
