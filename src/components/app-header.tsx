@@ -1,6 +1,7 @@
 "use client";
 
 import type { Dispatch, SetStateAction, FC } from "react";
+import { useState } from "react";
 import { Camera, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
@@ -14,11 +15,16 @@ interface AppHeaderProps {
 }
 
 const AppHeader: FC<AppHeaderProps> = ({ filter, setFilter }) => {
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
   const navLinks = [
     { href: "/#about", label: "About Us" },
     { href: "/#services", label: "Services" },
     { href: "/#contact", label: "Contact" },
   ];
+
+  const handleLinkClick = () => {
+    setIsSheetOpen(false);
+  };
 
   return (
     <header className="sticky top-0 z-10 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -46,7 +52,7 @@ const AppHeader: FC<AppHeaderProps> = ({ filter, setFilter }) => {
           </nav>
 
           <div className="flex md:hidden">
-            <Sheet>
+            <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
               <SheetTrigger asChild>
                 <Button variant="outline" size="icon">
                   <Menu className="h-6 w-6" />
@@ -61,6 +67,7 @@ const AppHeader: FC<AppHeaderProps> = ({ filter, setFilter }) => {
                   <Link
                     href="/"
                     className="flex items-center gap-2 text-lg font-semibold"
+                    onClick={handleLinkClick}
                   >
                     <Camera className="h-7 w-7 text-primary" />
                     <span className="sr-only">Frame Shot</span>
@@ -70,6 +77,7 @@ const AppHeader: FC<AppHeaderProps> = ({ filter, setFilter }) => {
                       key={link.href}
                       href={link.href}
                       className="text-muted-foreground hover:text-foreground"
+                      onClick={handleLinkClick}
                     >
                       {link.label}
                     </Link>
