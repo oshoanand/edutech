@@ -1,20 +1,13 @@
 "use client";
 
-import type { Dispatch, SetStateAction, FC } from "react";
 import { useState } from "react";
-import { Camera, Search } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import { Camera } from "lucide-react";
 import Link from "next/link";
 import { Button } from "./ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./ui/sheet";
 import { Menu } from "lucide-react";
 
-interface AppHeaderProps {
-  filter: string;
-  setFilter: Dispatch<SetStateAction<string>>;
-}
-
-const AppHeader: FC<AppHeaderProps> = ({ filter, setFilter }) => {
+const AppHeader = () => {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const navLinks = [
     { href: "/#about", label: "About Us" },
@@ -50,17 +43,7 @@ const AppHeader: FC<AppHeaderProps> = ({ filter, setFilter }) => {
               </Link>
             ))}
           </nav>
-
-          <div className="relative w-full max-w-xs">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              placeholder="Filter by tag or author..."
-              value={filter}
-              onChange={(e) => setFilter(e.target.value)}
-              className="pl-9"
-            />
-          </div>
-
+          
           <div className="flex md:hidden">
             <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
               <SheetTrigger asChild>

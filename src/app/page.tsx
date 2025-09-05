@@ -1,7 +1,7 @@
 "use client";
 
 import type { FC } from "react";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import type { PicsumImage } from "@/types";
 import AppHeader from "@/components/app-header";
 import HeroSection from "@/components/hero-section";
@@ -12,7 +12,6 @@ import SubscriptionModal from "@/components/subscription-modal";
 
 export default function Home() {
   const [images, setImages] = useState<PicsumImage[]>([]);
-  const [filter, setFilter] = useState("");
   const [selectedImage, setSelectedImage] = useState<PicsumImage | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubscriptionModalOpen, setIsSubscriptionModalOpen] = useState(false);
@@ -50,15 +49,6 @@ export default function Home() {
     );
     setSelectedImage((prev) => (prev ? { ...prev, tags } : null));
   };
-
-  const filteredImages = useMemo(() => {
-    if (!filter) return images;
-    return images.filter((image) =>
-      image.tags?.some((tag) =>
-        tag.toLowerCase().includes(filter.toLowerCase())
-      ) || image.author.toLowerCase().includes(filter.toLowerCase())
-    );
-  }, [images, filter]);
   
   const GridSkeleton: FC = () => (
     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -75,13 +65,13 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background">
-      <AppHeader filter={filter} setFilter={setFilter} />
+      <AppHeader />
       <HeroSection />
       <main className="p-4 sm:p-6 lg:p-8">
         {isLoading ? (
           <GridSkeleton />
         ) : (
-          <ImageGrid images={filteredImages} onImageClick={setSelectedImage} />
+          <ImageGrid images={images} onImageClick={setSelectedImage} />
         )}
       </main>
       {selectedImage && (
