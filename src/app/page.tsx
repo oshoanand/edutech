@@ -8,12 +8,14 @@ import HeroSection from "@/components/hero-section";
 import ImageGrid from "@/components/image-grid";
 import ImageDetailModal from "@/components/image-detail-modal";
 import { Skeleton } from "@/components/ui/skeleton";
+import SubscriptionModal from "@/components/subscription-modal";
 
 export default function Home() {
   const [images, setImages] = useState<PicsumImage[]>([]);
   const [filter, setFilter] = useState("");
   const [selectedImage, setSelectedImage] = useState<PicsumImage | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isSubscriptionModalOpen, setIsSubscriptionModalOpen] = useState(false);
 
   useEffect(() => {
     async function fetchImages() {
@@ -34,6 +36,12 @@ export default function Home() {
       }
     }
     fetchImages();
+
+    const timer = setTimeout(() => {
+      setIsSubscriptionModalOpen(true);
+    }, 5000);
+
+    return () => clearTimeout(timer);
   }, []);
 
   const handleUpdateTags = (imageId: string, tags: string[]) => {
@@ -83,6 +91,10 @@ export default function Home() {
           onUpdateTags={handleUpdateTags}
         />
       )}
+      <SubscriptionModal 
+        isOpen={isSubscriptionModalOpen}
+        onClose={() => setIsSubscriptionModalOpen(false)}
+      />
     </div>
   );
 }
