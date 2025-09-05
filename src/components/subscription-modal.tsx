@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -110,7 +111,7 @@ export default function SubscriptionModal({
               render={({ field }) => (
                 <FormItem>
                   <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-                    <FormLabel className="pl-3 pr-2 text-sm text-muted-foreground whitespace-nowrap border-r">Full Name</FormLabel>
+                    <FormLabel className="w-24 pl-3 pr-2 text-sm text-muted-foreground whitespace-nowrap border-r">Full Name</FormLabel>
                     <FormControl>
                       <Input
                         placeholder="John Doe"
@@ -129,7 +130,7 @@ export default function SubscriptionModal({
               render={({ field }) => (
                 <FormItem>
                    <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-                    <FormLabel className="pl-3 pr-2 text-sm text-muted-foreground border-r">Email</FormLabel>
+                    <FormLabel className="w-24 pl-3 pr-2 text-sm text-muted-foreground border-r">Email</FormLabel>
                     <FormControl>
                       <Input
                         type="email"
@@ -149,7 +150,7 @@ export default function SubscriptionModal({
                 render={({ field }) => (
                   <FormItem>
                     <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-                      <FormLabel className="pl-3 pr-2 text-sm text-muted-foreground border-r">Gender</FormLabel>
+                      <FormLabel className="w-24 pl-3 pr-2 text-sm text-muted-foreground border-r">Gender</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
@@ -176,7 +177,7 @@ export default function SubscriptionModal({
                 render={({ field }) => (
                   <FormItem>
                      <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-                      <FormLabel className="pl-3 pr-2 text-sm text-muted-foreground border-r">Education</FormLabel>
+                      <FormLabel className="w-24 pl-3 pr-2 text-sm text-muted-foreground border-r">Education</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
@@ -204,7 +205,7 @@ export default function SubscriptionModal({
               render={({ field }) => (
                 <FormItem>
                   <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-                    <FormLabel className="pl-3 pr-2 text-sm text-muted-foreground whitespace-nowrap border-r">Mobile</FormLabel>
+                    <FormLabel className="w-24 pl-3 pr-2 text-sm text-muted-foreground whitespace-nowrap border-r">Mobile</FormLabel>
                     <FormControl>
                       <Input
                         placeholder="9876543210"
@@ -239,7 +240,7 @@ export default function SubscriptionModal({
               render={({ field }) => (
                 <FormItem>
                   <div className="flex items-start rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-                    <FormLabel className="pl-3 pr-2 text-sm text-muted-foreground pt-2 border-r">Message</FormLabel>
+                    <FormLabel className="w-24 pl-3 pr-2 text-sm text-muted-foreground pt-2 border-r">Message</FormLabel>
                     <FormControl>
                       <Textarea
                         placeholder="Write your message here..."
