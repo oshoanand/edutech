@@ -51,7 +51,7 @@ const formSchema = z.object({
   }),
   mobile: z
     .string()
-    .refine((val) => val.startsWith("+91") && val.length === 13, {
+    .refine((val) => /^\+91[0-9]{10}$/.test(val), {
       message: "Mobile number must be a valid 10-digit number with +91 prefix.",
     }),
   message: z.string().optional(),
@@ -194,7 +194,21 @@ export default function SubscriptionModal({
                 <FormItem>
                   <FormLabel>Mobile Number</FormLabel>
                   <FormControl>
-                    <Input placeholder="+91" {...field} />
+                    <Input 
+                      placeholder="+91" 
+                      {...field}
+                      onChange={(e) => {
+                        let value = e.target.value;
+                        if (!value.startsWith("+91")) {
+                          value = "+91";
+                        }
+                        // Restrict to 13 characters (+91 and 10 digits)
+                        if (value.length > 13) {
+                          value = value.substring(0, 13);
+                        }
+                        field.onChange(value);
+                      }}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
