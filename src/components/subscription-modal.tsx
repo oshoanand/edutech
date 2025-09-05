@@ -108,12 +108,18 @@ export default function SubscriptionModal({
               control={form.control}
               name="fullName"
               render={({ field }) => (
-                <FormItem className="grid grid-cols-4 items-center gap-4">
-                  <FormLabel className="text-right">Full Name</FormLabel>
-                  <FormControl className="col-span-3">
-                    <Input placeholder="John Doe" {...field} />
-                  </FormControl>
-                  <FormMessage className="col-span-4" />
+                <FormItem>
+                  <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
+                    <FormLabel className="pl-3 pr-2 text-sm text-muted-foreground whitespace-nowrap">Full Name</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="John Doe"
+                        {...field}
+                        className="border-0 focus-visible:ring-0 focus-visible:ring-offset-0 flex-1 h-9"
+                      />
+                    </FormControl>
+                  </div>
+                  <FormMessage />
                 </FormItem>
               )}
             />
@@ -121,16 +127,19 @@ export default function SubscriptionModal({
               control={form.control}
               name="email"
               render={({ field }) => (
-                <FormItem className="grid grid-cols-4 items-center gap-4">
-                  <FormLabel className="text-right">Email</FormLabel>
-                  <FormControl className="col-span-3">
-                    <Input
-                      type="email"
-                      placeholder="you@example.com"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage className="col-span-4" />
+                <FormItem>
+                   <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
+                    <FormLabel className="pl-3 pr-2 text-sm text-muted-foreground">Email</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="email"
+                        placeholder="you@example.com"
+                        {...field}
+                        className="border-0 focus-visible:ring-0 focus-visible:ring-offset-0 flex-1 h-9"
+                      />
+                    </FormControl>
+                  </div>
+                  <FormMessage />
                 </FormItem>
               )}
             />
@@ -138,24 +147,26 @@ export default function SubscriptionModal({
                 control={form.control}
                 name="gender"
                 render={({ field }) => (
-                  <FormItem className="grid grid-cols-4 items-center gap-4">
-                    <FormLabel className="text-right">Gender</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                    >
-                      <FormControl className="col-span-3">
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select gender" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="male">Male</SelectItem>
-                        <SelectItem value="female">Female</SelectItem>
-                        <SelectItem value="other">Other</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage className="col-span-4" />
+                  <FormItem>
+                    <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
+                      <FormLabel className="pl-3 pr-2 text-sm text-muted-foreground">Gender</FormLabel>
+                      <Select
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                      >
+                        <FormControl>
+                          <SelectTrigger className="border-0 focus:ring-0 focus:ring-offset-0 flex-1 h-9">
+                            <SelectValue placeholder="Select gender" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="male">Male</SelectItem>
+                          <SelectItem value="female">Female</SelectItem>
+                          <SelectItem value="other">Other</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <FormMessage />
                   </FormItem>
                 )}
               />
@@ -163,25 +174,27 @@ export default function SubscriptionModal({
                 control={form.control}
                 name="education"
                 render={({ field }) => (
-                  <FormItem className="grid grid-cols-4 items-center gap-4">
-                    <FormLabel className="text-right">Education</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                    >
-                      <FormControl className="col-span-3">
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select education" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="high-school">High School</SelectItem>
-                        <SelectItem value="bachelor">Bachelor's</SelectItem>
-                        <SelectItem value="master">Master's</SelectItem>
-                        <SelectItem value="phd">PhD</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage className="col-span-4" />
+                  <FormItem>
+                     <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
+                      <FormLabel className="pl-3 pr-2 text-sm text-muted-foreground">Education</FormLabel>
+                      <Select
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                      >
+                        <FormControl>
+                          <SelectTrigger className="border-0 focus:ring-0 focus:ring-offset-0 flex-1 h-9">
+                            <SelectValue placeholder="Select education" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="high-school">High School</SelectItem>
+                          <SelectItem value="bachelor">Bachelor's</SelectItem>
+                          <SelectItem value="master">Master's</SelectItem>
+                          <SelectItem value="phd">PhD</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <FormMessage />
                   </FormItem>
                 )}
               />
@@ -189,26 +202,34 @@ export default function SubscriptionModal({
               control={form.control}
               name="mobile"
               render={({ field }) => (
-                <FormItem className="grid grid-cols-4 items-center gap-4">
-                  <FormLabel className="text-right">Mobile Number</FormLabel>
-                  <FormControl className="col-span-3">
-                    <Input 
-                      placeholder="+91" 
-                      {...field}
-                      onChange={(e) => {
-                        let value = e.target.value;
-                        if (!value.startsWith("+91")) {
-                          value = "+91";
-                        }
-                        // Restrict to 13 characters (+91 and 10 digits)
-                        if (value.length > 13) {
-                          value = value.substring(0, 13);
-                        }
-                        field.onChange(value);
-                      }}
-                    />
-                  </FormControl>
-                  <FormMessage className="col-span-4" />
+                <FormItem>
+                  <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
+                    <FormLabel className="pl-3 pr-2 text-sm text-muted-foreground whitespace-nowrap">Mobile</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="9876543210"
+                        {...field}
+                        onChange={(e) => {
+                          let value = e.target.value;
+                          if (!value.startsWith("+91")) {
+                            value = "+91" + value.replace(/^\+91/, '');
+                          }
+                          // Restrict to 13 characters (+91 and 10 digits)
+                          if (value.length > 13) {
+                            value = value.substring(0, 13);
+                          }
+                          field.onChange(value);
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.currentTarget.selectionStart === 3 && (e.key === 'Backspace' || e.key === 'Delete')) {
+                            e.preventDefault();
+                          }
+                        }}
+                        className="border-0 focus-visible:ring-0 focus-visible:ring-offset-0 flex-1 h-9"
+                      />
+                    </FormControl>
+                  </div>
+                  <FormMessage />
                 </FormItem>
               )}
             />
@@ -216,16 +237,18 @@ export default function SubscriptionModal({
               control={form.control}
               name="message"
               render={({ field }) => (
-                <FormItem className="grid grid-cols-4 items-center gap-4">
-                  <FormLabel className="text-right">Message</FormLabel>
-                  <FormControl className="col-span-3">
-                    <Textarea
-                      placeholder="Write your message here..."
-                      className="resize-none"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage className="col-span-4" />
+                <FormItem>
+                  <div className="flex items-start rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
+                    <FormLabel className="pl-3 pr-2 text-sm text-muted-foreground pt-2">Message</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        placeholder="Write your message here..."
+                        className="resize-none border-0 focus-visible:ring-0 focus-visible:ring-offset-0 flex-1"
+                        {...field}
+                      />
+                    </FormControl>
+                  </div>
+                  <FormMessage />
                 </FormItem>
               )}
             />
