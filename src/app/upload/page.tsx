@@ -35,11 +35,11 @@ const formSchema = z.object({
     .custom<FileList>()
     .refine((files) => files?.length > 0, "Please select at least one photo.")
     .refine(
-      (files) => Array.from(files).every((file) => file.size <= MAX_FILE_SIZE),
+      (files) => !files || Array.from(files).every((file) => file.size <= MAX_FILE_SIZE),
       `Each file must be under 10MB.`
     )
     .refine(
-      (files) => Array.from(files).every((file) => ALLOWED_IMAGE_TYPES.includes(file.type)),
+      (files) => !files || Array.from(files).every((file) => ALLOWED_IMAGE_TYPES.includes(file.type)),
       "Only .jpg, .jpeg, .png, and .webp formats are supported."
     ),
 });
