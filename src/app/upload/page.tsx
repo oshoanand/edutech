@@ -52,7 +52,15 @@ const formSchema = z.object({
   heightPx: z.coerce.number().positive({ message: "Height must be a positive number." }).optional().or(z.literal("")),
   widthIn: z.coerce.number().positive({ message: "Width must be a positive number." }).optional().or(z.literal("")),
   heightIn: z.coerce.number().positive({ message: "Height must be a positive number." }).optional().or(z.literal("")),
+}).refine(data => {
+    const hasPixelDimensions = data.widthPx || data.heightPx;
+    const hasInchDimensions = data.widthIn || data.heightIn;
+    return !(hasPixelDimensions && hasInchDimensions);
+}, {
+    message: "Please provide dimensions in either pixels or inches, but not both.",
+    path: ["widthPx"], // You can choose which field to attach the error to
 });
+
 
 type FormValues = z.infer<typeof formSchema>;
 
@@ -315,5 +323,7 @@ export default function UploadPage() {
     </div>
   );
 }
+
+    
 
     
