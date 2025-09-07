@@ -1,7 +1,8 @@
+
 "use client";
 
 import { useState } from "react";
-import { Camera } from "lucide-react";
+import { Camera, UserPlus } from "lucide-react";
 import Link from "next/link";
 import { Button } from "./ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./ui/sheet";
@@ -43,6 +44,13 @@ const AppHeader = () => {
               </Link>
             ))}
           </nav>
+
+          <Link href="/register">
+            <Button variant="outline">
+              <UserPlus />
+              Register
+            </Button>
+          </Link>
           
           <div className="flex md:hidden">
             <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
@@ -76,6 +84,13 @@ const AppHeader = () => {
                       {link.label}
                     </Link>
                   ))}
+                  <Link
+                      href="/register"
+                      className="text-muted-foreground hover:text-foreground link-underline"
+                      onClick={handleLinkClick}
+                    >
+                      Register
+                    </Link>
                 </nav>
               </SheetContent>
             </Sheet>
