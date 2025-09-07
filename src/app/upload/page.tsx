@@ -1,0 +1,202 @@
+
+"use client";
+
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { useToast } from "@/hooks/use-toast";
+import { Loader2, UploadCloud, X, FileImage } from "lucide-react";
+import AppHeader from "@/components/app-header";
+import Image from "next/image";
+import { uploadPhotos } from "./actions";
+
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB per file
+const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/jpg"];
+
+const formSchema = z.object({
+  photos: z
+    .any()
+    .refine((files) => files?.length > 0, "Please select at least one photo.")
+    .refine(
+      (files) => Array.from(files).every((file: any) => file.size <= MAX_FILE_SIZE),
+      `Each file must be under 10MB.`
+    )
+    .refine(
+      (files) => Array.from(files).every((file: any) => ALLOWED_IMAGE_TYPES.includes(file.type)),
+      "Only .jpg, .jpeg, .png, and .webp formats are supported."
+    ),
+});
+
+type FormValues = z.infer<typeof formSchema>;
+
+export default function UploadPage() {
+  const [isLoading, setIsLoading] = useState(false);
+  const [previews, setPreviews] = useState<string[]>([]);
+  const { toast } = useToast();
+
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      photos: undefined,
+    },
+  });
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const files = event.target.files;
+    if (files) {
+      form.setValue("photos", files);
+      const newPreviews = Array.from(files).map((file) =>
+        URL.createObjectURL(file)
+      );
+      setPreviews(newPreviews);
+    }
+  };
+
+  const handleRemovePreview = (index: number) => {
+    const currentFiles = Array.from(form.getValues("photos") || []);
+    const updatedFiles = currentFiles.filter((_, i) => i !== index);
+    
+    // Convert array back to FileList-like object for the form
+    const dataTransfer = new DataTransfer();
+    updatedFiles.forEach(file => dataTransfer.items.add(file));
+    form.setValue("photos", dataTransfer.files);
+
+    const updatedPreviews = previews.filter((_, i) => i !== index);
+    setPreviews(updatedPreviews);
+  };
+
+  const onSubmit = async (values: FormValues) => {
+    setIsLoading(true);
+    const formData = new FormData();
+    Array.from(values.photos).forEach((photo: any) => {
+      formData.append("photos", photo);
+    });
+
+    try {
+      await uploadPhotos(formData);
+      toast({
+        variant: "success",
+        title: "Upload Successful!",
+        description: "Your photos have been uploaded.",
+      });
+      form.reset();
+      setPreviews([]);
+    } catch (error) {
+       toast({
+        variant: "destructive",
+        title: "Upload Failed",
+        description: "Something went wrong while uploading your photos.",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <AppHeader />
+      <div className="container mx-auto py-8 px-4">
+        <Card className="max-w-3xl mx-auto">
+          <CardHeader>
+            <CardTitle className="text-2xl font-bold tracking-tight">
+              Upload Your Photos
+            </CardTitle>
+            <CardDescription>
+              Select multiple images to add to your gallery.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Form {...form}>
+              <form
+                onSubmit={form.handleSubmit(onSubmit)}
+                className="space-y-6"
+              >
+                <FormField
+                  control={form.control}
+                  name="photos"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <div className="flex flex-col items-center justify-center w-full">
+                          <label htmlFor="dropzone-file" className="flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-lg cursor-pointer bg-muted hover:bg-muted/80">
+                              <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                                  <UploadCloud className="w-10 h-10 mb-3 text-muted-foreground" />
+                                  <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span> or drag and drop</p>
+                                  <p className="text-xs text-muted-foreground">PNG, JPG, JPEG, WEBP (MAX. 10MB each)</p>
+                              </div>
+                              <Input id="dropzone-file" type="file" className="hidden" multiple onChange={handleFileChange} />
+                          </label> 
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {previews.length > 0 && (
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-medium">Image Previews</h3>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                      {previews.map((src, index) => (
+                        <div key={index} className="relative group">
+                           <Image
+                            src={src}
+                            alt={`Preview ${index + 1}`}
+                            width={150}
+                            height={150}
+                            className="object-cover w-full h-full rounded-md aspect-square"
+                            onLoad={() => URL.revokeObjectURL(src)}
+                          />
+                          <Button
+                            type="button"
+                            variant="destructive"
+                            size="icon"
+                            className="absolute top-1 right-1 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity"
+                            onClick={() => handleRemovePreview(index)}
+                          >
+                            <X className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                
+                <Button type="submit" className="w-full" disabled={isLoading}>
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="animate-spin mr-2" />
+                      Uploading...
+                    </>
+                  ) : (
+                    <>
+                      <UploadCloud className="mr-2" />
+                      Upload Photos
+                    </>
+                  )}
+                </Button>
+              </form>
+            </Form>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}

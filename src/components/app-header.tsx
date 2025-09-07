@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import { Camera, UserPlus } from "lucide-react";
+import { Camera, UserPlus, Upload } from "lucide-react";
 import Link from "next/link";
 import { Button } from "./ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./ui/sheet";
@@ -14,6 +14,7 @@ const AppHeader = () => {
     { href: "/#about", label: "About Us" },
     { href: "/#services", label: "Services" },
     { href: "/#contact", label: "Contact" },
+    { href: "/upload", label: "Upload" },
   ];
 
   const handleLinkClick = () => {
