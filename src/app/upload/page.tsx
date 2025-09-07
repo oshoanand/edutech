@@ -126,8 +126,8 @@ export default function UploadPage() {
       photos: undefined,
       imageFormat: "png",
       unit: undefined,
-      width: undefined,
-      height: undefined,
+      width: "",
+      height: "",
     },
   });
 
