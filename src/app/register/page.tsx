@@ -56,12 +56,12 @@ const formSchema = z
       .refine((files) => files?.length > 0, "At least one photo is required.")
       .refine(
         (files) =>
-          Array.from(files).every((file: any) => file.size <= MAX_FILE_SIZE),
+          !files || Array.from(files).every((file: any) => file.size <= MAX_FILE_SIZE),
         `Max file size for each photo is 5MB.`
       )
       .refine(
         (files) =>
-          Array.from(files).every((file: any) => ALLOWED_IMAGE_TYPES.includes(file.type)),
+          !files || Array.from(files).every((file: any) => ALLOWED_IMAGE_TYPES.includes(file.type)),
         "Only .jpg, .jpeg, .png and .webp formats are supported for gallery photos."
       ),
   })
