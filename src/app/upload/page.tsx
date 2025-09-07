@@ -157,37 +157,38 @@ export default function UploadPage() {
   const onSubmit = async (values: FormValues) => {
     setIsLoading(true);
     const formData = new FormData();
-    if(values.photos){
+    if (values.photos) {
       Array.from(values.photos).forEach((photo) => {
-        formData.append("photos", photo);
+        formData.append('photos', photo);
       });
     }
-    formData.append("imageFormat", values.imageFormat);
-    if (values.unit) formData.append("unit", values.unit);
-    if (values.width) formData.append("width", String(values.width));
-    if (values.height) formData.append("height", String(values.height));
-    
+    formData.append('imageFormat', values.imageFormat);
+
+    // If unit is not selected, default to 'px' with blank dimensions
+    if (!values.unit) {
+      formData.append('unit', 'px');
+      formData.append('width', '');
+      formData.append('height', '');
+    } else {
+      formData.append('unit', values.unit);
+      if (values.width) formData.append('width', String(values.width));
+      if (values.height) formData.append('height', String(values.height));
+    }
 
     try {
-      // For demonstration, logging FormData content.
-      // In a real app, you would pass formData to your upload function.
-      for (let [key, value] of formData.entries()) {
-        console.log(`${key}:`, value);
-      }
-      // await uploadPhotos(formData); // This would be the actual call
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      await uploadPhotos(formData);
       toast({
-        variant: "success",
-        title: "Upload Successful!",
-        description: "Your photos have been submitted for processing.",
+        variant: 'success',
+        title: 'Upload Successful!',
+        description: 'Your photos have been submitted for processing.',
       });
       form.reset();
       setPreviews([]);
     } catch (error) {
-       toast({
-        variant: "destructive",
-        title: "Upload Failed",
-        description: "Something went wrong while uploading your photos.",
+      toast({
+        variant: 'destructive',
+        title: 'Upload Failed',
+        description: 'Something went wrong while uploading your photos.',
       });
     } finally {
       setIsLoading(false);
@@ -344,4 +345,5 @@ export default function UploadPage() {
     </div>
   );
 }
+
 

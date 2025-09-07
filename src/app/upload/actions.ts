@@ -35,3 +35,4 @@ export async function uploadPhotos(formData: FormData) {
     throw new Error("Failed to upload photos.");
   }
 }
+
