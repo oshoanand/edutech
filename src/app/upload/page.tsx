@@ -58,8 +58,8 @@ const formSchema = z.object({
     required_error: "You need to select an image format.",
   }),
   unit: z.enum(DIMENSION_UNITS).optional(),
-  width: z.coerce.number().positive({ message: "Width must be a positive number." }).optional().or(z.literal("")),
-  height: z.coerce.number().positive({ message: "Height must be a positive number." }).optional().or(z.literal("")),
+  width: z.coerce.number().positive({ message: "Width must be a positive number." }).max(9999, { message: "Width cannot exceed 4 digits." }).optional().or(z.literal("")),
+  height: z.coerce.number().positive({ message: "Height must be a positive number." }).max(9999, { message: "Height cannot exceed 4 digits." }).optional().or(z.literal("")),
 }).refine(data => {
     // If a unit is selected, then at least one dimension is required.
     if (data.unit && !data.width && !data.height) {
@@ -157,9 +157,11 @@ export default function UploadPage() {
   const onSubmit = async (values: FormValues) => {
     setIsLoading(true);
     const formData = new FormData();
-    Array.from(values.photos).forEach((photo) => {
-      formData.append("photos", photo);
-    });
+    if(values.photos){
+      Array.from(values.photos).forEach((photo) => {
+        formData.append("photos", photo);
+      });
+    }
     formData.append("imageFormat", values.imageFormat);
     if (values.unit) formData.append("unit", values.unit);
     if (values.width) formData.append("width", String(values.width));
@@ -342,3 +344,4 @@ export default function UploadPage() {
     </div>
   );
 }
+
