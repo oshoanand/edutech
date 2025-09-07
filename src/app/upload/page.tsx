@@ -18,6 +18,7 @@ import {
   FormControl,
   FormField,
   FormItem,
+  FormLabel,
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -26,9 +27,11 @@ import { Loader2, UploadCloud, X, FileImage } from "lucide-react";
 import AppHeader from "@/components/app-header";
 import Image from "next/image";
 import { uploadPhotos } from "./actions";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB per file
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/jpg"];
+const IMAGE_FORMATS = ["png", "jpg", "jpeg", "webp"] as const;
 
 const formSchema = z.object({
   photos: z
@@ -42,6 +45,9 @@ const formSchema = z.object({
       (files) => !files || Array.from(files).every((file) => ALLOWED_IMAGE_TYPES.includes(file.type)),
       "Only .jpg, .jpeg, .png, and .webp formats are supported."
     ),
+  imageFormat: z.enum(IMAGE_FORMATS, {
+    required_error: "You need to select an image format.",
+  }),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -55,6 +61,7 @@ export default function UploadPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       photos: undefined,
+      imageFormat: "png",
     },
   });
 
@@ -88,6 +95,7 @@ export default function UploadPage() {
     Array.from(values.photos).forEach((photo) => {
       formData.append("photos", photo);
     });
+    formData.append("imageFormat", values.imageFormat);
 
     try {
       await uploadPhotos(formData);
@@ -179,6 +187,35 @@ export default function UploadPage() {
                   </div>
                 )}
                 
+                <FormField
+                  control={form.control}
+                  name="imageFormat"
+                  render={({ field }) => (
+                    <FormItem className="space-y-3">
+                      <FormLabel>Select Image Format</FormLabel>
+                      <FormControl>
+                        <RadioGroup
+                          onValueChange={field.onChange}
+                          defaultValue={field.value}
+                          className="flex flex-row space-x-4"
+                        >
+                          {IMAGE_FORMATS.map((format) => (
+                            <FormItem key={format} className="flex items-center space-x-2 space-y-0">
+                              <FormControl>
+                                <RadioGroupItem value={format} />
+                              </FormControl>
+                              <FormLabel className="font-normal uppercase">
+                                {format}
+                              </FormLabel>
+                            </FormItem>
+                          ))}
+                        </RadioGroup>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
                 <Button type="submit" className="w-full" disabled={isLoading}>
                   {isLoading ? (
                     <>
