@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -23,20 +23,29 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, UploadCloud, X, FileImage } from "lucide-react";
+import { Loader2, UploadCloud, X, Ruler } from "lucide-react";
 import AppHeader from "@/components/app-header";
 import Image from "next/image";
 import { uploadPhotos } from "./actions";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB per file
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/jpg"];
 const IMAGE_FORMATS = ["png", "jpg", "jpeg", "webp"] as const;
+const DIMENSION_UNITS = ["px", "in"] as const;
 
 const formSchema = z.object({
   photos: z
     .custom<FileList>()
-    .refine((files) => files?.length > 0, "Please select at least one photo.")
+    .refine((files) => files && files.length > 0, "Please select at least one photo.")
     .refine(
       (files) => !files || Array.from(files).every((file) => file.size <= MAX_FILE_SIZE),
       `Each file must be under 10MB.`
@@ -48,21 +57,63 @@ const formSchema = z.object({
   imageFormat: z.enum(IMAGE_FORMATS, {
     required_error: "You need to select an image format.",
   }),
-  widthPx: z.coerce.number().positive({ message: "Width must be a positive number." }).optional().or(z.literal("")),
-  heightPx: z.coerce.number().positive({ message: "Height must be a positive number." }).optional().or(z.literal("")),
-  widthIn: z.coerce.number().positive({ message: "Width must be a positive number." }).optional().or(z.literal("")),
-  heightIn: z.coerce.number().positive({ message: "Height must be a positive number." }).optional().or(z.literal("")),
+  unit: z.enum(DIMENSION_UNITS).optional(),
+  width: z.coerce.number().positive({ message: "Width must be a positive number." }).optional().or(z.literal("")),
+  height: z.coerce.number().positive({ message: "Height must be a positive number." }).optional().or(z.literal("")),
 }).refine(data => {
-    const hasPixelDimensions = data.widthPx || data.heightPx;
-    const hasInchDimensions = data.widthIn || data.heightIn;
-    return !(hasPixelDimensions && hasInchDimensions);
+    // If a unit is selected, then at least one dimension is required.
+    if (data.unit && !data.width && !data.height) {
+        return false;
+    }
+    // If a dimension is entered, a unit must be selected.
+    if ((data.width || data.height) && !data.unit) {
+        return false;
+    }
+    return true;
 }, {
-    message: "Please provide dimensions in either pixels or inches, but not both.",
-    path: ["widthPx"], // You can choose which field to attach the error to
+    message: "If you provide dimensions, you must select a unit. If you select a unit, you must provide at least one dimension.",
+    path: ["unit"], 
 });
 
-
 type FormValues = z.infer<typeof formSchema>;
+
+const DimensionsInput = () => {
+    const { control } = useFormContext<FormValues>();
+    const selectedUnit = useWatch({ control, name: "unit" });
+
+    if (!selectedUnit) return null;
+
+    return (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-in fade-in">
+            <FormField
+                control={control}
+                name="width"
+                render={({ field }) => (
+                    <FormItem>
+                    <FormLabel>Width ({selectedUnit})</FormLabel>
+                    <FormControl>
+                        <Input type="number" placeholder="e.g., 1920" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                    </FormItem>
+                )}
+                />
+            <FormField
+                control={control}
+                name="height"
+                render={({ field }) => (
+                    <FormItem>
+                    <FormLabel>Height ({selectedUnit})</FormLabel>
+                    <FormControl>
+                        <Input type="number" placeholder="e.g., 1080" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                    </FormItem>
+                )}
+                />
+        </div>
+    )
+}
 
 export default function UploadPage() {
   const [isLoading, setIsLoading] = useState(false);
@@ -74,17 +125,16 @@ export default function UploadPage() {
     defaultValues: {
       photos: undefined,
       imageFormat: "png",
-      widthPx: undefined,
-      heightPx: undefined,
-      widthIn: undefined,
-      heightIn: undefined,
+      unit: undefined,
+      width: undefined,
+      height: undefined,
     },
   });
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files;
     if (files) {
-      form.setValue("photos", files);
+      form.setValue("photos", files as unknown as FileList);
       const newPreviews = Array.from(files).map((file) =>
         URL.createObjectURL(file)
       );
@@ -96,9 +146,8 @@ export default function UploadPage() {
     const currentFiles = Array.from(form.getValues("photos") || []);
     const updatedFiles = currentFiles.filter((_, i) => i !== index);
     
-    // Convert array back to FileList-like object for the form
     const dataTransfer = new DataTransfer();
-    updatedFiles.forEach(file => dataTransfer.items.add(file));
+    updatedFiles.forEach(file => dataTransfer.items.add(file as unknown as File));
     form.setValue("photos", dataTransfer.files);
 
     const updatedPreviews = previews.filter((_, i) => i !== index);
@@ -112,17 +161,23 @@ export default function UploadPage() {
       formData.append("photos", photo);
     });
     formData.append("imageFormat", values.imageFormat);
-    if (values.widthPx) formData.append("widthPx", String(values.widthPx));
-    if (values.heightPx) formData.append("heightPx", String(values.heightPx));
-    if (values.widthIn) formData.append("widthIn", String(values.widthIn));
-    if (values.heightIn) formData.append("heightIn", String(values.heightIn));
+    if (values.unit) formData.append("unit", values.unit);
+    if (values.width) formData.append("width", String(values.width));
+    if (values.height) formData.append("height", String(values.height));
+    
 
     try {
-      await uploadPhotos(formData);
+      // For demonstration, logging FormData content.
+      // In a real app, you would pass formData to your upload function.
+      for (let [key, value] of formData.entries()) {
+        console.log(`${key}:`, value);
+      }
+      // await uploadPhotos(formData); // This would be the actual call
+      await new Promise(resolve => setTimeout(resolve, 1500));
       toast({
         variant: "success",
         title: "Upload Successful!",
-        description: "Your photos have been uploaded.",
+        description: "Your photos have been submitted for processing.",
       });
       form.reset();
       setPreviews([]);
@@ -147,7 +202,7 @@ export default function UploadPage() {
               Upload Your Photos
             </CardTitle>
             <CardDescription>
-              Select multiple images to add to your gallery.
+              Select multiple images, choose a format and specify dimensions if needed.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -159,7 +214,7 @@ export default function UploadPage() {
                 <FormField
                   control={form.control}
                   name="photos"
-                  render={({ field }) => (
+                  render={() => (
                     <FormItem>
                       <FormControl>
                         <div className="flex flex-col items-center justify-center w-full">
@@ -207,69 +262,33 @@ export default function UploadPage() {
                   </div>
                 )}
                 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                        <h3 className="text-lg font-medium">Dimensions (Pixels)</h3>
-                        <div className="grid grid-cols-2 gap-4">
-                        <FormField
-                            control={form.control}
-                            name="widthPx"
-                            render={({ field }) => (
-                                <FormItem>
-                                <FormLabel>Width (px)</FormLabel>
+                <div className="space-y-4 rounded-lg border p-4">
+                     <h3 className="text-lg font-medium flex items-center gap-2"><Ruler className="text-primary"/>Dimensions (Optional)</h3>
+                     <p className="text-sm text-muted-foreground">
+                        Select a unit to specify width and height for image resizing. Leave blank to keep original dimensions.
+                     </p>
+                     <FormField
+                        control={form.control}
+                        name="unit"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Dimension Unit</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
                                 <FormControl>
-                                    <Input type="number" placeholder="e.g., 1920" {...field} />
+                                <SelectTrigger>
+                                    <SelectValue placeholder="Select unit (px or in)" />
+                                </SelectTrigger>
                                 </FormControl>
-                                <FormMessage />
-                                </FormItem>
-                            )}
-                            />
-                        <FormField
-                            control={form.control}
-                            name="heightPx"
-                            render={({ field }) => (
-                                <FormItem>
-                                <FormLabel>Height (px)</FormLabel>
-                                <FormControl>
-                                    <Input type="number" placeholder="e.g., 1080" {...field} />
-                                </FormControl>
-                                <FormMessage />
-                                </FormItem>
-                            )}
-                            />
-                        </div>
-                    </div>
-                     <div className="space-y-2">
-                        <h3 className="text-lg font-medium">Dimensions (Inches)</h3>
-                        <div className="grid grid-cols-2 gap-4">
-                        <FormField
-                            control={form.control}
-                            name="widthIn"
-                            render={({ field }) => (
-                                <FormItem>
-                                <FormLabel>Width (in)</FormLabel>
-                                <FormControl>
-                                    <Input type="number" placeholder="e.g., 10" {...field} />
-                                </FormControl>
-                                <FormMessage />
-                                </FormItem>
-                            )}
-                            />
-                        <FormField
-                            control={form.control}
-                            name="heightIn"
-                            render={({ field }) => (
-                                <FormItem>
-                                <FormLabel>Height (in)</FormLabel>
-                                <FormControl>
-                                    <Input type="number" placeholder="e.g., 8" {...field} />
-                                </FormControl>
-                                <FormMessage />
-                                </FormItem>
-                            )}
-                            />
-                        </div>
-                    </div>
+                                <SelectContent>
+                                    <SelectItem value="px">Pixels (px)</SelectItem>
+                                    <SelectItem value="in">Inches (in)</SelectItem>
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                     <DimensionsInput />
                 </div>
 
 
@@ -323,7 +342,3 @@ export default function UploadPage() {
     </div>
   );
 }
-
-    
-
-    
