@@ -51,7 +51,7 @@ const formSchema = z.object({
   widthPx: z.coerce.number().positive({ message: "Width must be a positive number." }).optional().or(z.literal("")),
   heightPx: z.coerce.number().positive({ message: "Height must be a positive number." }).optional().or(z.literal("")),
   widthIn: z.coerce.number().positive({ message: "Width must be a positive number." }).optional().or(z.literal("")),
-  heightIn: z.coerce.number().positive({ message: "Height must be a positive number." }).optional().or(z-literal("")),
+  heightIn: z.coerce.number().positive({ message: "Height must be a positive number." }).optional().or(z.literal("")),
 });
 
 type FormValues = z.infer<typeof formSchema>;
