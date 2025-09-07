@@ -48,6 +48,10 @@ const formSchema = z.object({
   imageFormat: z.enum(IMAGE_FORMATS, {
     required_error: "You need to select an image format.",
   }),
+  widthPx: z.coerce.number().positive({ message: "Width must be a positive number." }).optional().or(z.literal("")),
+  heightPx: z.coerce.number().positive({ message: "Height must be a positive number." }).optional().or(z.literal("")),
+  widthIn: z.coerce.number().positive({ message: "Width must be a positive number." }).optional().or(z.literal("")),
+  heightIn: z.coerce.number().positive({ message: "Height must be a positive number." }).optional().or(z-literal("")),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -62,6 +66,10 @@ export default function UploadPage() {
     defaultValues: {
       photos: undefined,
       imageFormat: "png",
+      widthPx: undefined,
+      heightPx: undefined,
+      widthIn: undefined,
+      heightIn: undefined,
     },
   });
 
@@ -96,6 +104,10 @@ export default function UploadPage() {
       formData.append("photos", photo);
     });
     formData.append("imageFormat", values.imageFormat);
+    if (values.widthPx) formData.append("widthPx", String(values.widthPx));
+    if (values.heightPx) formData.append("heightPx", String(values.heightPx));
+    if (values.widthIn) formData.append("widthIn", String(values.widthIn));
+    if (values.heightIn) formData.append("heightIn", String(values.heightIn));
 
     try {
       await uploadPhotos(formData);
@@ -187,6 +199,72 @@ export default function UploadPage() {
                   </div>
                 )}
                 
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                        <h3 className="text-lg font-medium">Dimensions (Pixels)</h3>
+                        <div className="grid grid-cols-2 gap-4">
+                        <FormField
+                            control={form.control}
+                            name="widthPx"
+                            render={({ field }) => (
+                                <FormItem>
+                                <FormLabel>Width (px)</FormLabel>
+                                <FormControl>
+                                    <Input type="number" placeholder="e.g., 1920" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                                </FormItem>
+                            )}
+                            />
+                        <FormField
+                            control={form.control}
+                            name="heightPx"
+                            render={({ field }) => (
+                                <FormItem>
+                                <FormLabel>Height (px)</FormLabel>
+                                <FormControl>
+                                    <Input type="number" placeholder="e.g., 1080" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                                </FormItem>
+                            )}
+                            />
+                        </div>
+                    </div>
+                     <div className="space-y-2">
+                        <h3 className="text-lg font-medium">Dimensions (Inches)</h3>
+                        <div className="grid grid-cols-2 gap-4">
+                        <FormField
+                            control={form.control}
+                            name="widthIn"
+                            render={({ field }) => (
+                                <FormItem>
+                                <FormLabel>Width (in)</FormLabel>
+                                <FormControl>
+                                    <Input type="number" placeholder="e.g., 10" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                                </FormItem>
+                            )}
+                            />
+                        <FormField
+                            control={form.control}
+                            name="heightIn"
+                            render={({ field }) => (
+                                <FormItem>
+                                <FormLabel>Height (in)</FormLabel>
+                                <FormControl>
+                                    <Input type="number" placeholder="e.g., 8" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                                </FormItem>
+                            )}
+                            />
+                        </div>
+                    </div>
+                </div>
+
+
                 <FormField
                   control={form.control}
                   name="imageFormat"
@@ -237,3 +315,5 @@ export default function UploadPage() {
     </div>
   );
 }
+
+    
