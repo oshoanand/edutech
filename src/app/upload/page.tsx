@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm, useWatch, useFormContext } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -134,7 +134,7 @@ export default function UploadPage() {
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files;
     if (files) {
-      form.setValue("photos", files as unknown as FileList);
+      form.setValue("photos", files);
       const newPreviews = Array.from(files).map((file) =>
         URL.createObjectURL(file)
       );
@@ -147,7 +147,7 @@ export default function UploadPage() {
     const updatedFiles = currentFiles.filter((_, i) => i !== index);
     
     const dataTransfer = new DataTransfer();
-    updatedFiles.forEach(file => dataTransfer.items.add(file as unknown as File));
+    updatedFiles.forEach(file => dataTransfer.items.add(file));
     form.setValue("photos", dataTransfer.files);
 
     const updatedPreviews = previews.filter((_, i) => i !== index);
