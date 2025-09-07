@@ -32,14 +32,14 @@ const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/jpg
 
 const formSchema = z.object({
   photos: z
-    .any()
+    .custom<FileList>()
     .refine((files) => files?.length > 0, "Please select at least one photo.")
     .refine(
-      (files) => Array.from(files).every((file: any) => file.size <= MAX_FILE_SIZE),
+      (files) => Array.from(files).every((file) => file.size <= MAX_FILE_SIZE),
       `Each file must be under 10MB.`
     )
     .refine(
-      (files) => Array.from(files).every((file: any) => ALLOWED_IMAGE_TYPES.includes(file.type)),
+      (files) => Array.from(files).every((file) => ALLOWED_IMAGE_TYPES.includes(file.type)),
       "Only .jpg, .jpeg, .png, and .webp formats are supported."
     ),
 });
@@ -85,7 +85,7 @@ export default function UploadPage() {
   const onSubmit = async (values: FormValues) => {
     setIsLoading(true);
     const formData = new FormData();
-    Array.from(values.photos).forEach((photo: any) => {
+    Array.from(values.photos).forEach((photo) => {
       formData.append("photos", photo);
     });
 
