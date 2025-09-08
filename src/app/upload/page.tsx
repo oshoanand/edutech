@@ -69,6 +69,24 @@ const formSchema = z.object({
 }, {
     message: "If you provide dimensions, you must select a unit.",
     path: ["unit"], 
+}).refine(data => {
+    // If width is provided, height must also be provided.
+    if (data.width && !data.height) {
+        return false;
+    }
+    return true;
+}, {
+    message: "Height is required if width is provided.",
+    path: ["height"],
+}).refine(data => {
+    // If height is provided, width must also be provided.
+    if (data.height && !data.width) {
+        return false;
+    }
+    return true;
+}, {
+    message: "Width is required if height is provided.",
+    path: ["width"],
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -339,6 +357,4 @@ export default function UploadPage() {
     </div>
   );
 }
-
-
 
