@@ -137,7 +137,7 @@ export default function UploadPage() {
     defaultValues: {
       photos: undefined,
       imageFormat: "png",
-      unit: undefined,
+      unit: "px",
       width: "",
       height: "",
     },
