@@ -61,17 +61,13 @@ const formSchema = z.object({
   width: z.coerce.number().positive({ message: "Width must be a positive number." }).max(9999, { message: "Width cannot exceed 4 digits." }).optional().or(z.literal("")),
   height: z.coerce.number().positive({ message: "Height must be a positive number." }).max(9999, { message: "Height cannot exceed 4 digits." }).optional().or(z.literal("")),
 }).refine(data => {
-    // If a unit is selected, then at least one dimension is required.
-    if (data.unit && !data.width && !data.height) {
-        return false;
-    }
     // If a dimension is entered, a unit must be selected.
     if ((data.width || data.height) && !data.unit) {
         return false;
     }
     return true;
 }, {
-    message: "If you provide dimensions, you must select a unit. If you select a unit, you must provide at least one dimension.",
+    message: "If you provide dimensions, you must select a unit.",
     path: ["unit"], 
 });
 
@@ -81,16 +77,14 @@ const DimensionsInput = () => {
     const { control } = useFormContext<FormValues>();
     const selectedUnit = useWatch({ control, name: "unit" });
 
-    if (!selectedUnit) return null;
-
     return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-in fade-in">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormField
                 control={control}
                 name="width"
                 render={({ field }) => (
                     <FormItem>
-                    <FormLabel>Width ({selectedUnit})</FormLabel>
+                    <FormLabel>Width {selectedUnit && `(${selectedUnit})`}</FormLabel>
                     <FormControl>
                         <Input type="number" placeholder="e.g., 1920" {...field} />
                     </FormControl>
@@ -103,7 +97,7 @@ const DimensionsInput = () => {
                 name="height"
                 render={({ field }) => (
                     <FormItem>
-                    <FormLabel>Height ({selectedUnit})</FormLabel>
+                    <FormLabel>Height {selectedUnit && `(${selectedUnit})`}</FormLabel>
                     <FormControl>
                         <Input type="number" placeholder="e.g., 1080" {...field} />
                     </FormControl>
@@ -345,5 +339,6 @@ export default function UploadPage() {
     </div>
   );
 }
+
 
 
