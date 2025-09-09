@@ -1,11 +1,16 @@
-
 "use client";
 
 import { useState } from "react";
-import { Camera, UserPlus, Upload } from "lucide-react";
+import { Camera } from "lucide-react";
 import Link from "next/link";
 import { Button } from "./ui/button";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "./ui/sheet";
 import { Menu } from "lucide-react";
 
 const AppHeader = () => {
@@ -14,7 +19,6 @@ const AppHeader = () => {
     { href: "/#about", label: "About Us" },
     { href: "/#services", label: "Services" },
     { href: "/#contact", label: "Contact" },
-    { href: "/upload", label: "Upload" },
   ];
 
   const handleLinkClick = () => {
@@ -46,17 +50,14 @@ const AppHeader = () => {
             ))}
           </nav>
 
-          <Link href="/register">
-            <Button variant="outline">
-              <UserPlus />
-              Register
-            </Button>
-          </Link>
-          
           <div className="flex md:hidden">
             <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="group hover:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 border-0">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="group hover:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 border-0"
+                >
                   <Menu className="h-6 w-6 transition-all duration-200 ease-in-out group-hover:scale-110 group-hover:text-black" />
                   <span className="sr-only">Toggle navigation menu</span>
                 </Button>
@@ -85,13 +86,6 @@ const AppHeader = () => {
                       {link.label}
                     </Link>
                   ))}
-                  <Link
-                      href="/register"
-                      className="text-muted-foreground hover:text-foreground link-underline"
-                      onClick={handleLinkClick}
-                    >
-                      Register
-                    </Link>
                 </nav>
               </SheetContent>
             </Sheet>

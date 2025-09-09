@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -50,11 +49,9 @@ const formSchema = z.object({
   education: z.enum(["high-school", "bachelor", "master", "phd"], {
     required_error: "Please select your education level.",
   }),
-  mobile: z
-    .string()
-    .refine((val) => /^\+91[0-9]{10}$/.test(val), {
-      message: "Mobile number must be a valid 10-digit number with +91 prefix.",
-    }),
+  mobile: z.string().refine((val) => /^\+91[0-9]{10}$/.test(val), {
+    message: "Mobile number must be a valid 10-digit number with +91 prefix.",
+  }),
   message: z.string().optional(),
 });
 
@@ -112,7 +109,9 @@ export default function SubscriptionModal({
               render={({ field }) => (
                 <FormItem>
                   <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-                    <FormLabel className="w-24 pl-3 pr-2 text-sm text-muted-foreground whitespace-nowrap border-r">Full Name</FormLabel>
+                    <FormLabel className="w-24 pl-3 pr-2 text-sm text-muted-foreground whitespace-nowrap border-r">
+                      Full Name
+                    </FormLabel>
                     <FormControl>
                       <Input
                         placeholder="John Doe"
@@ -130,8 +129,10 @@ export default function SubscriptionModal({
               name="email"
               render={({ field }) => (
                 <FormItem>
-                   <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-                    <FormLabel className="w-24 pl-3 pr-2 text-sm text-muted-foreground border-r">Email</FormLabel>
+                  <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
+                    <FormLabel className="w-24 pl-3 pr-2 text-sm text-muted-foreground border-r">
+                      Email
+                    </FormLabel>
                     <FormControl>
                       <Input
                         type="email"
@@ -146,67 +147,73 @@ export default function SubscriptionModal({
               )}
             />
             <FormField
-                control={form.control}
-                name="gender"
-                render={({ field }) => (
-                  <FormItem>
-                    <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-                      <FormLabel className="w-24 pl-3 pr-2 text-sm text-muted-foreground border-r">Gender</FormLabel>
-                      <Select
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                      >
-                        <FormControl>
-                          <SelectTrigger className="border-0 focus:ring-0 focus:ring-offset-0 flex-1 h-9">
-                            <SelectValue placeholder="Select gender" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectItem value="male">Male</SelectItem>
-                          <SelectItem value="female">Female</SelectItem>
-                          <SelectItem value="other">Other</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="education"
-                render={({ field }) => (
-                  <FormItem>
-                     <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-                      <FormLabel className="w-24 pl-3 pr-2 text-sm text-muted-foreground border-r">Education</FormLabel>
-                      <Select
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                      >
-                        <FormControl>
-                          <SelectTrigger className="border-0 focus:ring-0 focus:ring-offset-0 flex-1 h-9">
-                            <SelectValue placeholder="Select education" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectItem value="high-school">High School</SelectItem>
-                          <SelectItem value="bachelor">Bachelor's</SelectItem>
-                          <SelectItem value="master">Master's</SelectItem>
-                          <SelectItem value="phd">PhD</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              control={form.control}
+              name="gender"
+              render={({ field }) => (
+                <FormItem>
+                  <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
+                    <FormLabel className="w-24 pl-3 pr-2 text-sm text-muted-foreground border-r">
+                      Gender
+                    </FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger className="border-0 focus:ring-0 focus:ring-offset-0 flex-1 h-9">
+                          <SelectValue placeholder="Select gender" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="male">Male</SelectItem>
+                        <SelectItem value="female">Female</SelectItem>
+                        <SelectItem value="other">Other</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="education"
+              render={({ field }) => (
+                <FormItem>
+                  <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
+                    <FormLabel className="w-24 pl-3 pr-2 text-sm text-muted-foreground border-r">
+                      Education
+                    </FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger className="border-0 focus:ring-0 focus:ring-offset-0 flex-1 h-9">
+                          <SelectValue placeholder="Select education" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="high-school">High School</SelectItem>
+                        <SelectItem value="bachelor">Bachelor's</SelectItem>
+                        <SelectItem value="master">Master's</SelectItem>
+                        <SelectItem value="phd">PhD</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             <FormField
               control={form.control}
               name="mobile"
               render={({ field }) => (
                 <FormItem>
                   <div className="flex items-center rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-                    <FormLabel className="w-24 pl-3 pr-2 text-sm text-muted-foreground whitespace-nowrap border-r">Mobile</FormLabel>
+                    <FormLabel className="w-24 pl-3 pr-2 text-sm text-muted-foreground whitespace-nowrap border-r">
+                      Mobile
+                    </FormLabel>
                     <FormControl>
                       <Input
                         placeholder="9876543210"
@@ -214,7 +221,7 @@ export default function SubscriptionModal({
                         onChange={(e) => {
                           let value = e.target.value;
                           if (!value.startsWith("+91")) {
-                            value = "+91" + value.replace(/^\+91/, '');
+                            value = "+91" + value.replace(/^\+91/, "");
                           }
                           // Restrict to 13 characters (+91 and 10 digits)
                           if (value.length > 13) {
@@ -223,7 +230,10 @@ export default function SubscriptionModal({
                           field.onChange(value);
                         }}
                         onKeyDown={(e) => {
-                          if (e.currentTarget.selectionStart === 3 && (e.key === 'Backspace' || e.key === 'Delete')) {
+                          if (
+                            e.currentTarget.selectionStart === 3 &&
+                            (e.key === "Backspace" || e.key === "Delete")
+                          ) {
                             e.preventDefault();
                           }
                         }}
@@ -241,7 +251,9 @@ export default function SubscriptionModal({
               render={({ field }) => (
                 <FormItem>
                   <div className="flex items-start rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-                    <FormLabel className="w-24 pl-3 pr-2 text-sm text-muted-foreground pt-2 border-r">Message</FormLabel>
+                    <FormLabel className="w-24 pl-3 pr-2 text-sm text-muted-foreground pt-2 border-r">
+                      Message
+                    </FormLabel>
                     <FormControl>
                       <Textarea
                         placeholder="Write your message here..."

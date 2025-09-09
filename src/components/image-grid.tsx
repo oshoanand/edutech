@@ -2,12 +2,10 @@
 
 import type { FC } from "react";
 import { motion } from "framer-motion";
-import type { PicsumImage } from "@/types";
 import ImageCard from "./image-card";
 
 interface ImageGridProps {
-  images: PicsumImage[];
-  onImageClick: (image: PicsumImage) => void;
+  images: string[];
 }
 
 const gridVariants = {
@@ -20,17 +18,17 @@ const gridVariants = {
   },
 };
 
-const ImageGrid: FC<ImageGridProps> = ({ images, onImageClick }) => {
+const ImageGrid: FC<ImageGridProps> = ({ images }) => {
   return (
     <motion.div
       id="gallery"
-      className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+      className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2"
       variants={gridVariants}
       initial="hidden"
       animate="show"
     >
-      {images.map((image) => (
-        <ImageCard key={image.id} image={image} onClick={onImageClick} />
+      {images.map((image, idx) => (
+        <ImageCard key={idx} image={image} />
       ))}
     </motion.div>
   );

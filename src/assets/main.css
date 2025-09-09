@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+@theme {
+  --font-body: "Inter", "sans-serif";
+  --font-headline: "Inter", "sans-serif";
+  --font-code: "monospace";
+  --color-background: oklch(0.959 0.007 258.3);
+  --color-foreground: oklch(0.138 0.036 258.5);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.138 0.036 258.5);
+  --color-popover: oklch(1 0 0);
+  --color-popover-foreground: oklch(0.138 0.036 258.5);
+  --color-primary: oklch(0.76 0.091 240.6);
+  --color-primary-foreground: oklch(0.984 0.003 247.9);
+  --color-secondary: oklch(0.968 0.007 247.9);
+  --color-secondary-foreground: oklch(0.208 0.04 265.7);
+  --color-muted: oklch(0.968 0.007 247.9);
+  --color-muted-foreground: oklch(0.555 0.041 257.4);
+  --color-border: oklch(0.28 0.037 260);
+  --color-destructive: oklch(0.637 0.208 25.3);
+  --color-destructive-foreground: oklch(0.985 0 0);
+  --color-accent: oklch(0.67 0.161 144.1);
+  --color-accent-foreground: oklch(1 0 0);
+}
+
+* {
+  border-color: oklch(0.929 0.013 255.5);
+}
+@utility container {
+  center: true;
+  padding: 2rem;
+  @variant 2xl {
+    max-width: 1400px;
+  }
+}
