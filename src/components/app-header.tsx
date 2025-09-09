@@ -30,9 +30,9 @@ const AppHeader = () => {
       <div className="container flex h-16 items-center">
         <div className="mr-4 flex">
           <Link href="/" className="flex items-center gap-2">
-            <Camera className="h-7 w-7 text-primary" />
+            {/* <Camera className="h-7 w-7 text-primary" /> */}
             <h1 className="text-2xl font-bold tracking-tight text-foreground hidden md:block">
-              Frame Shot
+              PhotoA
             </h1>
           </Link>
         </div>
